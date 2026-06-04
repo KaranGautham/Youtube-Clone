@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stream - Premium Video Platform</title>
+    <!-- Use Google Fonts (Inter) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Unicons for Icons -->
+    <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.8/css/line.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-left">
+            <i class="uil uil-bars menu-icon"></i>
+            <div class="logo">
+                <i class="uil uil-play-circle"></i>
+                <span>KaranTube</span>
+            </div>
+        </div>
+        <div class="nav-center">
+            <div class="search-box">
+                <input type="text" placeholder="Search">
+                <button><i class="uil uil-search"></i></button>
+            </div>
+            <i class="uil uil-microphone mic-icon"></i>
+        </div>
+        <div class="nav-right">
+            <i class="uil uil-video"></i>
+            <i class="uil uil-bell"></i>
+            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=User" alt="User Profile" class="profile-pic">
+        </div>
+    </nav>
+
+    <div class="main-container">
+        <aside class="sidebar">
+            <a href="#" class="sidebar-link active">
+                <i class="uil uil-home"></i>
+                <span>Home</span>
+            </a>
+            <a href="#" class="sidebar-link">
+                <i class="uil uil-fire"></i>
+                <span>Trending</span>
+            </a>
+            <a href="#" class="sidebar-link">
+                <i class="uil uil-books"></i>
+                <span>Subscriptions</span>
+            </a>
+            <hr>
+            <a href="#" class="sidebar-link">
+                <i class="uil uil-folder"></i>
+                <span>Library</span>
+            </a>
+            <a href="#" class="sidebar-link">
+                <i class="uil uil-history"></i>
+                <span>History</span>
+            </a>
+            <a href="#" class="sidebar-link">
+                <i class="uil uil-clock"></i>
+                <span>Watch Later</span>
+            </a>
+            <a href="#" class="sidebar-link">
+                <i class="uil uil-thumbs-up"></i>
+                <span>Liked Videos</span>
+            </a>
+        </aside>
+
+        <main class="content">
+            <div class="categories">
+                <button class="category-btn active">All</button>
+                <button class="category-btn">Gaming</button>
+                <button class="category-btn">Music</button>
+                <button class="category-btn">Live</button>
+                <button class="category-btn">Coding</button>
+                <button class="category-btn">Aesthetics</button>
+                <button class="category-btn">Podcasts</button>
+                <button class="category-btn">Recently Uploaded</button>
+            </div>
+
+            <div class="video-grid">
+                {% for video in videos %}
+                <div class="video-card">
+                    <div class="thumbnail">
+                        <img src="{{ url_for('static', filename=video.thumbnail.split('static/')[1]) }}" alt="{{ video.title }}">
+                        <span class="video-duration">14:20</span>
+                    </div>
+                    <div class="video-info">
+                        <img src="{{ video.channel_avatar }}" alt="Channel Avatar" class="channel-pic">
+                        <div class="video-texts">
+                            <h3 class="video-title">{{ video.title }}</h3>
+                            <p class="channel-name">{{ video.channel }} <i class="uil uil-check-circle verified-icon"></i></p>
+                            <p class="video-stats">{{ video.views }} views &bull; {{ video.time_ago }}</p>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </main>
+    </div>
+</body>
+</html>
